@@ -1,0 +1,23 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"jest^" --runInBand tests/model/cartService.model.raw.test.js
+PASS tests/model/cartService.model.raw.test.js
+  CartService - pruebas adicionales generadas por IA
+    createCart
+      √ [Válida] should create a cart for a different user (13 ms)
+    addItemToCart
+      √ [Inválida] should reject a fractional quantity (42 ms)
+      √ [Inválida] should reject adding an item when inventory is zero (3 ms)
+      √ [Inválida] should not save an existing item when accumulated quantity exceeds inventory (3 ms)
+    getCartItems
+      √ [Válida] should calculate totals correctly for multiple cart items (3 ms)
+      √ [Válida] should return zero totals when the cart has no items (1 ms)
+    updateCartItem
+      √ [Válida] should preserve the item and save the exact available inventory quantity (2 ms)
+    removeCartItem
+      √ [Válida] should destroy the item returned by the database (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        1.678 s, estimated 2 s
+Ran all test suites matching /tests\\model\\cartService.model.raw.test.js/i.

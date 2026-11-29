@@ -1,0 +1,226 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"stryker^" run
+[32m16:56:59 (13124) INFO ProjectReader[39m Found 1 of 52 file(s) to be mutated.
+[32m16:56:59 (13124) INFO Instrumenter[39m Instrumented 1 source file(s) with 75 mutant(s)
+[32m16:57:00 (13124) INFO ConcurrencyTokenProvider[39m Creating 4 test runner process(es).
+[32m16:57:03 (13124) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m16:57:06 (13124) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m16:57:15 (13124) INFO DryRunExecutor[39m Initial test run succeeded. Ran 10 tests in 8 seconds (net 342 ms, overhead 8026 ms).
+Mutation testing 18% (elapsed: <1m, remaining: <1m) 15/75 tested (0 survived, 0 timed out)
+Mutation testing 43% (elapsed: <1m, remaining: <1m) 23/75 tested (2 survived, 0 timed out)
+Mutation testing 64% (elapsed: <1m, remaining: <1m) 30/75 tested (4 survived, 0 timed out)
+Mutation testing 83% (elapsed: <1m, remaining: <1m) 39/75 tested (7 survived, 0 timed out)
+Mutation testing 89% (elapsed: <1m, remaining: <1m) 48/75 tested (9 survived, 0 timed out)
+Mutation testing 96% (elapsed: ~1m, remaining: <1m) 59/75 tested (10 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~1m, remaining: n/a) 68/75 tested (11 survived, 0 timed out)
+
+All tests
+  model/cartService.model.raw.test.js
+    ~ CartService - pruebas adicionales generadas por IA createCart [Válida] should create a cart for a different user [line 29] (covered 2)
+    ✓ CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject a fractional quantity [line 47] (killed 4)
+    ✓ CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject adding an item when inventory is zero [line 57] (killed 5)
+    ✓ CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory [line 73] (killed 7)
+    ✓ CartService - pruebas adicionales generadas por IA getCartItems [Válida] should calculate totals correctly for multiple cart items [line 99] (killed 13)
+    ✓ CartService - pruebas adicionales generadas por IA getCartItems [Válida] should return zero totals when the cart has no items [line 152] (killed 2)
+    ✓ CartService - pruebas adicionales generadas por IA updateCartItem [Válida] should preserve the item and save the exact available inventory quantity [line 173] (killed 7)
+    ✓ CartService - pruebas adicionales generadas por IA removeCartItem [Válida] should destroy the item returned by the database [line 197] (killed 3)
+  routes/cart.test.js
+    ✓ Cart Routes [Válida] should create a new cart [line 34] (killed 2)
+    ✓ Cart Routes [Válida] should add item to cart [line 45] (killed 8)
+
+[NoCoverage] BlockStatement
+services/cartService.js:18:19
+-       if (!product) {
+-         throw new Error('Product not found');
+-       }
++       if (!product) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:19:23
+-         throw new Error('Product not found');
++         throw new Error("");
+
+[NoCoverage] BlockStatement
+services/cartService.js:45:24
+-       if (isNaN(cartId)) {
+-         throw new Error('Cart ID should be a number');
+-       }
++       if (isNaN(cartId)) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:46:23
+-         throw new Error('Cart ID should be a number');
++         throw new Error("");
+
+[NoCoverage] BlockStatement
+services/cartService.js:50:16
+-       if (!cart) {
+-         return null;
+-       }
++       if (!cart) {}
+
+[NoCoverage] BlockStatement
+services/cartService.js:91:20
+-       if (!cartItem) {
+-         throw new Error('Item not found');
+-       }
++       if (!cartItem) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:92:23
+-         throw new Error('Item not found');
++         throw new Error("");
+
+[NoCoverage] BlockStatement
+services/cartService.js:95:48
+-       if (cartItem.Product.inventory < quantity) {
+-         throw new Error('Not enough inventory available');
+-       }
++       if (cartItem.Product.inventory < quantity) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:96:23
+-         throw new Error('Not enough inventory available');
++         throw new Error("");
+
+[NoCoverage] BlockStatement
+services/cartService.js:106:20
+-       if (!cartItem) {
+-         throw new Error('Item not found');
+-       }
++       if (!cartItem) {}
+
+[NoCoverage] StringLiteral
+services/cartService.js:107:23
+-         throw new Error('Item not found');
++         throw new Error("");
+
+[Survived] ConditionalExpression
+services/cartService.js:13:40
+-       if (!Number.isInteger(quantity) || quantity <= 0) {
++       if (!Number.isInteger(quantity) || false) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject adding an item when inventory is zero
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    Cart Routes [Válida] should add item to cart
+
+
+[Survived] EqualityOperator
+services/cartService.js:13:40
+-       if (!Number.isInteger(quantity) || quantity <= 0) {
++       if (!Number.isInteger(quantity) || quantity < 0) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject adding an item when inventory is zero
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    Cart Routes [Válida] should add item to cart
+
+
+[Survived] ConditionalExpression
+services/cartService.js:18:9
+-       if (!product) {
++       if (false) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject adding an item when inventory is zero
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    Cart Routes [Válida] should add item to cart
+
+
+[Survived] EqualityOperator
+services/cartService.js:22:9
+-       if (product.inventory < quantity) {
++       if (product.inventory <= quantity) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject adding an item when inventory is zero
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    Cart Routes [Válida] should add item to cart
+
+
+[Survived] ObjectLiteral
+services/cartService.js:27:49
+-       const existingItem = await CartItem.findOne({
+-         where: { cartId, productId }
+-       });
++       const existingItem = await CartItem.findOne({});
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    Cart Routes [Válida] should add item to cart
+
+
+[Survived] ObjectLiteral
+services/cartService.js:28:14
+-         where: { cartId, productId }
++         where: {}
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    Cart Routes [Válida] should add item to cart
+
+
+[Survived] ConditionalExpression
+services/cartService.js:33:11
+-         if (product.inventory < newQuantity) {
++         if (true) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+
+
+[Survived] EqualityOperator
+services/cartService.js:33:11
+-         if (product.inventory < newQuantity) {
++         if (product.inventory <= newQuantity) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+
+
+[Survived] ConditionalExpression
+services/cartService.js:45:9
+-       if (isNaN(cartId)) {
++       if (false) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA getCartItems [Válida] should calculate totals correctly for multiple cart items
+    CartService - pruebas adicionales generadas por IA getCartItems [Válida] should return zero totals when the cart has no items
+
+
+[Survived] ConditionalExpression
+services/cartService.js:50:9
+-       if (!cart) {
++       if (false) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA getCartItems [Válida] should calculate totals correctly for multiple cart items
+    CartService - pruebas adicionales generadas por IA getCartItems [Válida] should return zero totals when the cart has no items
+
+
+[Survived] ConditionalExpression
+services/cartService.js:91:9
+-       if (!cartItem) {
++       if (false) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA updateCartItem [Válida] should preserve the item and save the exact available inventory quantity
+
+
+[Survived] ConditionalExpression
+services/cartService.js:95:9
+-       if (cartItem.Product.inventory < quantity) {
++       if (false) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA updateCartItem [Válida] should preserve the item and save the exact available inventory quantity
+
+
+[Survived] ConditionalExpression
+services/cartService.js:106:9
+-       if (!cartItem) {
++       if (false) {
+Tests ran:
+    CartService - pruebas adicionales generadas por IA removeCartItem [Válida] should destroy the item returned by the database
+
+
+Ran 1.55 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       |  68.00 |   79.69 |       51 |         0 |         13 |       11 |        0 |
+ cartService.js |  68.00 |   79.69 |       51 |         0 |         13 |       11 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m16:58:30 (13124) INFO JsonReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.json
+[32m16:58:30 (13124) INFO HtmlReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.html
+[32m16:58:30 (13124) INFO MutationTestExecutor[39m Done in 1 minute 32 seconds.

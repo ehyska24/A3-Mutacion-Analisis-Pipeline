@@ -1,0 +1,53 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"stryker^" run
+[32m14:57:10 (2480) INFO ProjectReader[39m Found 1 of 45 file(s) to be mutated.
+[32m14:57:10 (2480) INFO Instrumenter[39m Instrumented 1 source file(s) with 75 mutant(s)
+[32m14:57:12 (2480) INFO ConcurrencyTokenProvider[39m Creating 4 test runner process(es).
+[32m14:57:21 (2480) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m14:57:28 (2480) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m14:57:36 (2480) INFO DryRunExecutor[39m Initial test run succeeded. Ran 21 tests in 8 seconds (net 322 ms, overhead 7955 ms).
+Mutation testing 15% (elapsed: <1m, remaining: <1m) 2/75 tested (0 survived, 0 timed out)
+Mutation testing 50% (elapsed: <1m, remaining: <1m) 9/75 tested (0 survived, 0 timed out)
+Mutation testing 67% (elapsed: <1m, remaining: <1m) 17/75 tested (0 survived, 0 timed out)
+Mutation testing 88% (elapsed: <1m, remaining: <1m) 26/75 tested (0 survived, 0 timed out)
+Mutation testing 95% (elapsed: <1m, remaining: <1m) 37/75 tested (0 survived, 0 timed out)
+Mutation testing 96% (elapsed: ~1m, remaining: <1m) 45/75 tested (0 survived, 0 timed out)
+Mutation testing 98% (elapsed: ~1m, remaining: <1m) 57/75 tested (0 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~1m, remaining: n/a) 65/75 tested (0 survived, 0 timed out)
+
+All tests
+  routes/cart.test.js
+    ✓ Cart Routes [Válida] should create a new cart [line 34] (killed 2)
+    ✓ Cart Routes [Válida] should add item to cart [line 45] (killed 8)
+  services/cartService.test.js
+    ~ CartService createCart [Válida] should create a new cart [line 29] (covered 2)
+    ✓ CartService addItemToCart [Válida] should add new item when product exists and inventory is sufficient [line 47] (killed 4)
+    ✓ CartService addItemToCart [Inválida] should reject adding a nonexistent product [line 80] (killed 3)
+    ✓ CartService addItemToCart [Inválida] should reject quantity greater than available inventory [line 91] (killed 3)
+    ✓ CartService addItemToCart [Inválida] should reject zero quantity with the expected error [line 104] (killed 6)
+    ~ CartService addItemToCart [Inválida] should reject negative quantity with the expected error [line 117] (covered 10)
+    ✓ CartService addItemToCart [Límite] should allow quantity equal to available inventory [line 130] (killed 1)
+    ✓ CartService getCartItems [Válida] should return cart items with calculated totals [line 159] (killed 15)
+    ✓ CartService getCartItems [Inválida] should reject a non-numeric cart ID [line 197] (killed 3)
+    ✓ CartService getCartItems [Inválida] should return null when cart does not exist [line 206] (killed 2)
+    ✓ CartService updateCartItem [Válida] should update cart item quantity when inventory is sufficient [line 218] (killed 6)
+    ✓ CartService updateCartItem [Inválida] should reject updating a nonexistent cart item [line 238] (killed 3)
+    ✓ CartService updateCartItem [Inválida] should reject updating quantity beyond available inventory [line 250] (killed 3)
+    ✓ CartService updateCartItem [Límite] should allow updating quantity to exact inventory [line 268] (killed 1)
+    ✓ CartService removeCartItem [Válida] should remove cart item successfully [line 287] (killed 3)
+    ✓ CartService removeCartItem [Inválida] should reject removing a nonexistent cart item [line 301] (killed 3)
+    ✓ CartService addItemToCart - existing item [Válida] should increase quantity when product already exists in cart [line 313] (killed 5)
+    ✓ CartService addItemToCart - existing item [Inválida] should reject increasing quantity beyond available inventory [line 340] (killed 3)
+    ✓ CartService addItemToCart - existing item [Límite] should allow increasing quantity up to available inventory [line 365] (killed 1)
+
+Ran 3.55 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       | 100.00 |  100.00 |       75 |         0 |          0 |        0 |        0 |
+ cartService.js | 100.00 |  100.00 |       75 |         0 |          0 |        0 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m14:59:05 (2480) INFO JsonReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.json
+[32m14:59:05 (2480) INFO HtmlReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.html
+[32m14:59:05 (2480) INFO MutationTestExecutor[39m Done in 1 minute 55 seconds.

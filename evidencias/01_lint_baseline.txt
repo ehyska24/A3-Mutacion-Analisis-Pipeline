@@ -1,0 +1,2 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"eslint^" models services routes

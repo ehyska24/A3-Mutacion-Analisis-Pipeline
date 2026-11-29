@@ -1,0 +1,24 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"jest^" --runInBand tests/model/cartService.model.reviewed.test.js
+PASS tests/model/cartService.model.reviewed.test.js
+  CartService - pruebas revisadas de IA
+    addItemToCart
+      √ [Inválida] should reject adding a nonexistent product (36 ms)
+      √ [Inválida] should reject zero quantity before querying the product (12 ms)
+      √ [Inválida] should reject negative quantity before querying the product (3 ms)
+      √ [Límite] should allow adding a new item with quantity equal to inventory (1 ms)
+      √ [Límite] should allow increasing an existing item up to inventory (2 ms)
+    getCartItems
+      √ [Inválida] should reject a non-numeric cart ID without querying the database (2 ms)
+      √ [Inválida] should return null when the cart does not exist (1 ms)
+    updateCartItem
+      √ [Inválida] should reject updating a nonexistent item (1 ms)
+      √ [Inválida] should not modify or save an item when quantity exceeds inventory (2 ms)
+    removeCartItem
+      √ [Inválida] should reject removing a nonexistent item (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        1.421 s, estimated 3 s
+Ran all test suites matching /tests\\model\\cartService.model.reviewed.test.js/i.

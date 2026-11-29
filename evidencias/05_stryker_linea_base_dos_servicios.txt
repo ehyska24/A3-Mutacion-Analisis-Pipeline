@@ -1,0 +1,130 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"stryker^" run
+[32m14:25:39 (7040) INFO ProjectReader[39m Found 2 of 41 file(s) to be mutated.
+[32m14:25:39 (7040) INFO Instrumenter[39m Instrumented 2 source file(s) with 135 mutant(s)
+[32m14:25:41 (7040) INFO ConcurrencyTokenProvider[39m Creating 4 test runner process(es).
+[32m14:25:53 (7040) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m14:26:08 (7040) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m14:26:36 (7040) INFO DryRunExecutor[39m Initial test run succeeded. Ran 36 tests in 27 seconds (net 673 ms, overhead 27073 ms).
+Mutation testing 2% (elapsed: <1m, remaining: ~6m) 2/135 tested (0 survived, 0 timed out)
+Mutation testing 21% (elapsed: <1m, remaining: ~1m) 10/135 tested (0 survived, 0 timed out)
+Mutation testing 31% (elapsed: <1m, remaining: ~1m) 18/135 tested (1 survived, 0 timed out)
+Mutation testing 40% (elapsed: <1m, remaining: <1m) 25/135 tested (2 survived, 0 timed out)
+Mutation testing 48% (elapsed: <1m, remaining: <1m) 33/135 tested (3 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~1m, remaining: <1m) 41/135 tested (3 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~1m, remaining: ~1m) 49/135 tested (3 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~1m, remaining: ~1m) 60/135 tested (3 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~1m, remaining: ~1m) 69/135 tested (4 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~1m, remaining: ~1m) 76/135 tested (4 survived, 0 timed out)
+Mutation testing 79% (elapsed: ~1m, remaining: <1m) 84/135 tested (4 survived, 0 timed out)
+Mutation testing 80% (elapsed: ~2m, remaining: <1m) 91/135 tested (4 survived, 0 timed out)
+Mutation testing 80% (elapsed: ~2m, remaining: <1m) 97/135 tested (4 survived, 0 timed out)
+Mutation testing 89% (elapsed: ~2m, remaining: <1m) 104/135 tested (4 survived, 0 timed out)
+Mutation testing 97% (elapsed: ~2m, remaining: <1m) 111/135 tested (4 survived, 0 timed out)
+Mutation testing 97% (elapsed: ~2m, remaining: <1m) 116/135 tested (4 survived, 0 timed out)
+Mutation testing 98% (elapsed: ~2m, remaining: <1m) 120/135 tested (4 survived, 0 timed out)
+Mutation testing 98% (elapsed: ~3m, remaining: <1m) 122/135 tested (4 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~3m, remaining: <1m) 126/135 tested (4 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~3m, remaining: <1m) 127/135 tested (4 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~3m, remaining: n/a) 131/135 tested (4 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~3m, remaining: n/a) 134/135 tested (4 survived, 0 timed out)
+
+All tests
+  routes
+    cart.test.js
+      ~ Cart Routes [Válida] should create a new cart [line 34] (covered 2)
+      ✓ Cart Routes [Válida] should add item to cart [line 45] (killed 4)
+    products.test.js
+      ✓ Product Routes [Inválida] should reject product creation when category does not exist [line 30] (killed 4)
+      ✓ Product Routes [Válida] should return products filtered by category [line 52] (killed 4)
+  services
+    cartService.test.js
+      ✓ CartService createCart should create a new cart [line 29] (killed 2)
+      ✓ CartService addItemToCart should add new item to cart when product exists and has sufficient inventory [line 47] (killed 8)
+      ✓ CartService addItemToCart should reject adding a nonexistent product [line 80] (killed 3)
+      ✓ CartService addItemToCart should reject quantity greater than available inventory [line 91] (killed 3)
+      ✓ CartService addItemToCart should reject zero quantity [line 104] (killed 5)
+      ~ CartService addItemToCart should reject negative quantity [line 117] (covered 10)
+      ✓ CartService getCartItems should return cart items with calculated totals [line 132] (killed 15)
+      ✓ CartService updateCartItem should update cart item quantity when sufficient inventory [line 172] (killed 6)
+      ✓ CartService removeCartItem should remove cart item successfully [line 194] (killed 3)
+      ✓ CartService addItemToCart - existing item [Válida] should increase quantity when product already exists in cart [line 210] (killed 5)
+      ✓ CartService addItemToCart - existing item [Inválida] should reject increasing quantity beyond available inventory [line 237] (killed 3)
+      ✓ CartService getCartItems - additional scenarios [Inválida] should reject a non-numeric cart ID [line 264] (killed 3)
+      ✓ CartService getCartItems - additional scenarios [Inválida] should return null when cart does not exist [line 273] (killed 2)
+      ✓ CartService updateCartItem - additional scenarios [Inválida] should reject updating a nonexistent cart item [line 285] (killed 3)
+      ✓ CartService updateCartItem - additional scenarios [Inválida] should reject updating quantity beyond available inventory [line 297] (killed 3)
+      ✓ CartService removeCartItem - additional scenarios [Inválida] should reject removing a nonexistent cart item [line 317] (killed 3)
+    productService.test.js
+      ✓ ProductService should create a product when category exists [line 23] (killed 1)
+      ✓ ProductService should reject product creation when category does not exist [line 46] (killed 1)
+      ✓ ProductService [Válida] should return all products [line 63] (killed 1)
+      ✓ ProductService [Válida] should return a product by ID [line 78] (killed 1)
+      ✓ ProductService [Válida] should update a product without changing its category [line 89] (killed 4)
+      ✓ ProductService [Válida] should update a product when the new category exists [line 103] (killed 4)
+      ✓ ProductService [Inválida] should reject updating a product with a nonexistent category [line 121] (killed 3)
+      ✓ ProductService [Válida] should delete a product by ID [line 137] (killed 3)
+      ✓ ProductService [Válida] should return products by category without additional options [line 149] (killed 2)
+      ✓ ProductService [Válida] should apply sorting and pagination when retrieving products by category [line 168] (killed 8)
+      ~ ProductService [Válida] should apply limit and offset without sorting [line 194] (covered 11)
+      ~ ProductService [Válida] should apply sorting and offset without limit [line 218] (covered 13)
+      ~ ProductService [Válida] should apply sorting and limit without offset [line 242] (covered 13)
+      ✓ ProductService [Válida] should return products from multiple categories [line 265] (killed 11)
+      ✓ ProductService [Válida] should apply sorting and pagination to multiple categories [line 287] (killed 8)
+      ✓ ProductService [Inválida] should reject retrieving products without category IDs [line 316] (killed 4)
+
+[Survived] StringLiteral
+services/cartService.js:14:23
+-         throw new Error('Quantity must be a positive integer');
++         throw new Error("");
+Tests ran:
+    CartService addItemToCart should reject zero quantity
+    CartService addItemToCart should reject negative quantity
+
+
+[Survived] EqualityOperator
+services/cartService.js:22:9
+-       if (product.inventory < quantity) {
++       if (product.inventory <= quantity) {
+Tests ran:
+    CartService addItemToCart should add new item to cart when product exists and has sufficient inventory
+    CartService addItemToCart should reject quantity greater than available inventory
+    CartService addItemToCart - existing item [Válida] should increase quantity when product already exists in cart
+  and 2 more tests!
+
+
+[Survived] EqualityOperator
+services/cartService.js:33:11
+-         if (product.inventory < newQuantity) {
++         if (product.inventory <= newQuantity) {
+Tests ran:
+    CartService addItemToCart - existing item [Válida] should increase quantity when product already exists in cart
+    CartService addItemToCart - existing item [Inválida] should reject increasing quantity beyond available inventory
+
+
+[Survived] EqualityOperator
+services/cartService.js:95:9
+-       if (cartItem.Product.inventory < quantity) {
++       if (cartItem.Product.inventory <= quantity) {
+Tests ran:
+    CartService updateCartItem should update cart item quantity when sufficient inventory
+    CartService updateCartItem - additional scenarios [Inválida] should reject updating quantity beyond available inventory
+
+
+[NoCoverage] ArrayDeclaration
+services/productService.js:79:73
+-                       [Op.in]: Array.isArray(categoryIds) ? categoryIds : [categoryIds]
++                       [Op.in]: Array.isArray(categoryIds) ? categoryIds : []
+
+Ran 2.72 tests per mutant on average.
+-------------------|------------------|----------|-----------|------------|----------|----------|
+                   | % Mutation score |          |           |            |          |          |
+File               |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files          |  96.30 |   97.01 |      130 |         0 |          4 |        1 |        0 |
+ cartService.js    |  94.67 |   94.67 |       71 |         0 |          4 |        0 |        0 |
+ productService.js |  98.33 |  100.00 |       59 |         0 |          0 |        1 |        0 |
+-------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m14:30:28 (7040) INFO JsonReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.json
+[32m14:30:28 (7040) INFO HtmlReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.html
+[32m14:30:28 (7040) INFO MutationTestExecutor[39m Done in 4 minutes 49 seconds.

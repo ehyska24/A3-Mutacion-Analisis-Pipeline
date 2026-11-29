@@ -1,0 +1,79 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"stryker^" run
+[32m17:12:40 (7784) INFO ProjectReader[39m Found 1 of 59 file(s) to be mutated.
+[32m17:12:41 (7784) INFO Instrumenter[39m Instrumented 1 source file(s) with 75 mutant(s)
+[32m17:12:43 (7784) INFO ConcurrencyTokenProvider[39m Creating 4 test runner process(es).
+[32m17:12:45 (7784) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m17:12:48 (7784) INFO DryRunExecutor[39m Starting initial test run (jest test runner with "perTest" coverage analysis). This may take a while.
+[32m17:12:58 (7784) INFO DryRunExecutor[39m Initial test run succeeded. Ran 20 tests in 9 seconds (net 371 ms, overhead 9242 ms).
+Mutation testing 20% (elapsed: <1m, remaining: <1m) 3/75 tested (0 survived, 0 timed out)
+Mutation testing 47% (elapsed: <1m, remaining: <1m) 9/75 tested (0 survived, 0 timed out)
+Mutation testing 66% (elapsed: <1m, remaining: <1m) 17/75 tested (0 survived, 0 timed out)
+Mutation testing 80% (elapsed: <1m, remaining: <1m) 25/75 tested (2 survived, 0 timed out)
+Mutation testing 87% (elapsed: <1m, remaining: <1m) 33/75 tested (2 survived, 0 timed out)
+Mutation testing 92% (elapsed: ~1m, remaining: <1m) 43/75 tested (2 survived, 0 timed out)
+Mutation testing 94% (elapsed: ~1m, remaining: <1m) 52/75 tested (2 survived, 0 timed out)
+Mutation testing 97% (elapsed: ~1m, remaining: <1m) 61/75 tested (2 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~1m, remaining: n/a) 69/75 tested (2 survived, 0 timed out)
+
+All tests
+  model
+    cartService.model.raw.test.js
+      ~ CartService - pruebas adicionales generadas por IA createCart [Válida] should create a cart for a different user [line 29] (covered 2)
+      ✓ CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject a fractional quantity [line 47] (killed 1)
+      ✓ CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should reject adding an item when inventory is zero [line 57] (killed 3)
+      ✓ CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory [line 73] (killed 6)
+      ✓ CartService - pruebas adicionales generadas por IA getCartItems [Válida] should calculate totals correctly for multiple cart items [line 99] (killed 12)
+      ✓ CartService - pruebas adicionales generadas por IA getCartItems [Válida] should return zero totals when the cart has no items [line 152] (killed 2)
+      ✓ CartService - pruebas adicionales generadas por IA updateCartItem [Válida] should preserve the item and save the exact available inventory quantity [line 173] (killed 6)
+      ✓ CartService - pruebas adicionales generadas por IA removeCartItem [Válida] should destroy the item returned by the database [line 197] (killed 3)
+    cartService.model.reviewed.test.js
+      ✓ CartService - pruebas revisadas de IA addItemToCart [Inválida] should reject adding a nonexistent product [line 28] (killed 5)
+      ✓ CartService - pruebas revisadas de IA addItemToCart [Inválida] should reject zero quantity before querying the product [line 40] (killed 5)
+      ~ CartService - pruebas revisadas de IA addItemToCart [Inválida] should reject negative quantity before querying the product [line 49] (covered 10)
+      ✓ CartService - pruebas revisadas de IA addItemToCart [Límite] should allow adding a new item with quantity equal to inventory [line 58] (killed 4)
+      ✓ CartService - pruebas revisadas de IA addItemToCart [Límite] should allow increasing an existing item up to inventory [line 85] (killed 3)
+      ✓ CartService - pruebas revisadas de IA getCartItems [Inválida] should reject a non-numeric cart ID without querying the database [line 110] (killed 3)
+      ✓ CartService - pruebas revisadas de IA getCartItems [Inválida] should return null when the cart does not exist [line 119] (killed 3)
+      ✓ CartService - pruebas revisadas de IA updateCartItem [Inválida] should reject updating a nonexistent item [line 131] (killed 3)
+      ✓ CartService - pruebas revisadas de IA updateCartItem [Inválida] should not modify or save an item when quantity exceeds inventory [line 143] (killed 4)
+      ✓ CartService - pruebas revisadas de IA removeCartItem [Inválida] should reject removing a nonexistent item [line 165] (killed 3)
+  routes/cart.test.js
+    ✓ Cart Routes [Válida] should create a new cart [line 34] (killed 2)
+    ✓ Cart Routes [Válida] should add item to cart [line 45] (killed 5)
+
+[Survived] ObjectLiteral
+services/cartService.js:27:49
+-       const existingItem = await CartItem.findOne({
+-         where: { cartId, productId }
+-       });
++       const existingItem = await CartItem.findOne({});
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    CartService - pruebas revisadas de IA addItemToCart [Límite] should allow adding a new item with quantity equal to inventory
+    CartService - pruebas revisadas de IA addItemToCart [Límite] should allow increasing an existing item up to inventory
+  and 1 more test!
+
+
+[Survived] ObjectLiteral
+services/cartService.js:28:14
+-         where: { cartId, productId }
++         where: {}
+Tests ran:
+    CartService - pruebas adicionales generadas por IA addItemToCart [Inválida] should not save an existing item when accumulated quantity exceeds inventory
+    CartService - pruebas revisadas de IA addItemToCart [Límite] should allow adding a new item with quantity equal to inventory
+    CartService - pruebas revisadas de IA addItemToCart [Límite] should allow increasing an existing item up to inventory
+  and 1 more test!
+
+
+Ran 3.07 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       |  97.33 |   97.33 |       73 |         0 |          2 |        0 |        0 |
+ cartService.js |  97.33 |   97.33 |       73 |         0 |          2 |        0 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m17:14:32 (7784) INFO JsonReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.json
+[32m17:14:32 (7784) INFO HtmlReporter[39m Your report can be found at: file:///C:/Users/EHYSKA/Downloads/A1_suite_automatizada/ecommerce-api-A2/reports/mutation/mutation.html
+[32m17:14:32 (7784) INFO MutationTestExecutor[39m Done in 1 minute 52 seconds.

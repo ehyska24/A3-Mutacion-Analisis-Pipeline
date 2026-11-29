@@ -1,0 +1,11 @@
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"jest^" tests/property/cartService.property.test.js --runInBand
+PASS tests/property/cartService.property.test.js
+  CartService - Property/Fuzz testing
+    √ [Fuzzing] should reject 100 generated invalid quantities (88 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.45 s, estimated 2 s
+Ran all test suites matching /tests\\property\\cartService.property.test.js/i.

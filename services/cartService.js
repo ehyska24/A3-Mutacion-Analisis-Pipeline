@@ -1,3 +1,4 @@
+
 const Cart = require('../models/cart');
 const CartItem = require('../models/cartItem');
 const Product = require('../models/product');
@@ -8,11 +9,16 @@ class CartService {
   }
 
   static async addItemToCart(cartId, productId, quantity) {
+    // Validate that quantity is a positive integer
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+      throw new Error('Quantity must be a positive integer');
+    }
+
     const product = await Product.findByPk(productId);
     if (!product) {
       throw new Error('Product not found');
     }
-    
+
     if (product.inventory < quantity) {
       throw new Error('Not enough inventory available');
     }
@@ -40,7 +46,7 @@ class CartService {
       throw new Error('Cart ID should be a number');
     }
 
-    const cart = await Cart.findByPk(cartId)
+    const cart = await Cart.findByPk(cartId);
     if (!cart) {
       return null;
     }
@@ -56,7 +62,7 @@ class CartService {
     const itemsWithTotals = items.map(item => {
       const itemSubtotal = item.quantity * item.Product.price;
       const itemTax = itemSubtotal * item.Product.taxRate;
-      
+
       subtotal += itemSubtotal;
       totalTax += itemTax;
 
@@ -81,7 +87,7 @@ class CartService {
     const cartItem = await CartItem.findByPk(itemId, {
       include: Product
     });
-    
+
     if (!cartItem) {
       throw new Error('Item not found');
     }

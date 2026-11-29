@@ -163,7 +163,7 @@ Para ejecutar mutation testing con stryker, deben ejecutar el siguiente comando:
 npx stryker run
 ```
 
-Eso generará un reporte en el archivo `reports/mutation.html` que pueden abrir con cualquier navegador.
+Eso generará los informes HTML y JSON en la carpeta `reports/mutation/`. El informe HTML puede abrirse con cualquier navegador.
 
 
 
@@ -263,3 +263,108 @@ Los resultados de ejecución y cobertura se almacenan en la carpeta `Evidencias`
 Las pruebas fallidas no se modificaron para forzar un resultado exitoso. Se mantienen documentadas para su análisis y corrección en una etapa posterior.
 
 **Nota:** El archivo `tests/routes/categories.test.js` se conserva en el proyecto, pero está excluido de la ejecución automática mediante `testPathIgnorePatterns`, configurado en `package.json`. Por esta razón, no forma parte de las cuatro suites ni de los 36 casos reportados en esta asignación.
+
+
+
+## Asignación A3: Mutación, análisis y pipeline
+
+### Requisitos del entorno
+
+- Node.js 22 (la versión utilizada durante el desarrollo fue 22.23.4).
+- npm 12 o compatible.
+- Git.
+
+Para instalar las dependencias desde una copia limpia del repositorio:
+
+```bash
+npm ci
+```
+
+### Pruebas propias de CartService
+
+Para ejecutar las pruebas propias del servicio:
+
+```bash
+npx jest tests/services/cartService.test.js --runInBand
+```
+
+### Pruebas generadas con inteligencia artificial
+
+Las pruebas generadas se conservan separadas para poder comparar sus resultados sin mezclarlas con la suite propia.
+
+**Versión original, sin modificaciones:**
+
+```bash
+npx jest tests/model/cartService.model.raw.test.js --runInBand
+```
+
+**Versión revisada y ampliada:**
+
+```bash
+npx jest tests/model/cartService.model.reviewed.test.js --runInBand
+```
+
+**Ambas versiones juntas:**
+
+```bash
+npx jest tests/model --runInBand
+```
+
+La versión original permite observar el resultado de las pruebas generadas directamente por el modelo. La versión revisada incorpora casos adicionales y aserciones más específicas.
+
+### Prueba de fuzzing
+
+Se ejecuta una prueba con 100 cantidades inválidas generadas de forma determinista, incluyendo valores negativos, cero y decimales:
+
+```bash
+npx jest tests/property/cartService.property.test.js --runInBand
+```
+
+La prueba comprueba que cada entrada sea rechazada con el mensaje esperado y que no se cree ningún artículo en el carrito.
+
+### ESLint
+
+Para ejecutar el análisis estático sobre los modelos, servicios y rutas:
+
+```bash
+npm run lint
+```
+
+La línea base de entrega debe finalizar sin infracciones.
+
+### Mutation testing con Stryker
+
+La configuración de Stryker se encuentra en `stryker.config.json`. El alcance de esta ejecución es `services/cartService.js`.
+
+Para ejecutar el análisis:
+
+```bash
+npx stryker run
+```
+
+Los informes HTML y JSON se generan en `reports/mutation/`. Las copias de los resultados de referencia y las comparaciones se conservan en `evidencias/`.
+
+### Integración continua
+
+El workflow de GitHub Actions está definido en:
+
+`.github/workflows/ci.yml`
+
+Se ejecuta automáticamente en cada `push` y `pull_request`. El proceso instala las dependencias, ejecuta ESLint y luego ejecuta Jest. Si alguno de estos pasos falla, la ejecución del pipeline se marca como fallida.
+
+### Ejecución completa
+
+Para ejecutar todas las pruebas automatizadas:
+
+```bash
+npm test -- --runInBand
+```
+
+Para ejecutar las comprobaciones principales en una copia limpia del proyecto:
+
+```bash
+npm ci
+npm run lint
+npm test -- --runInBand
+npx stryker run
+```

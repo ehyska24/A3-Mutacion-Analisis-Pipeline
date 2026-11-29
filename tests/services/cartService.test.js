@@ -26,7 +26,7 @@ describe('CartService', () => {
   });
 
   describe('createCart', () => {
-    it('should create a new cart', async () => {
+    it('[Válida] should create a new cart', async () => {
       const expectedCart = {
         id: 1,
         userId: 10,
@@ -44,7 +44,7 @@ describe('CartService', () => {
   });
 
   describe('addItemToCart', () => {
-    it('should add new item to cart when product exists and has sufficient inventory', async () => {
+    it('[Válida] should add new item when product exists and inventory is sufficient', async () => {
       const mockProduct = {
         id: 1,
         inventory: 10,
@@ -77,7 +77,7 @@ describe('CartService', () => {
       expect(result.quantity).toBe(2);
     });
 
-    it('should reject adding a nonexistent product', async () => {
+    it('[Inválida] should reject adding a nonexistent product', async () => {
       Product.findByPk.mockResolvedValue(null);
 
       await expect(
@@ -88,7 +88,7 @@ describe('CartService', () => {
       expect(CartItem.create).not.toHaveBeenCalled();
     });
 
-    it('should reject quantity greater than available inventory', async () => {
+    it('[Inválida] should reject quantity greater than available inventory', async () => {
       Product.findByPk.mockResolvedValue({
         id: 1,
         inventory: 10
@@ -101,7 +101,7 @@ describe('CartService', () => {
       expect(CartItem.create).not.toHaveBeenCalled();
     });
 
-    it('should reject zero quantity', async () => {
+    it('[Inválida] should reject zero quantity with the expected error', async () => {
       Product.findByPk.mockResolvedValue({
         id: 1,
         inventory: 10
@@ -109,12 +109,12 @@ describe('CartService', () => {
 
       await expect(
         CartService.addItemToCart(1, 1, 0)
-      ).rejects.toThrow();
+      ).rejects.toThrow('Quantity must be a positive integer');
 
       expect(CartItem.create).not.toHaveBeenCalled();
     });
 
-    it('should reject negative quantity', async () => {
+    it('[Inválida] should reject negative quantity with the expected error', async () => {
       Product.findByPk.mockResolvedValue({
         id: 1,
         inventory: 10
@@ -122,14 +122,41 @@ describe('CartService', () => {
 
       await expect(
         CartService.addItemToCart(1, 1, -2)
-      ).rejects.toThrow();
+      ).rejects.toThrow('Quantity must be a positive integer');
 
       expect(CartItem.create).not.toHaveBeenCalled();
+    });
+
+    it('[Límite] should allow quantity equal to available inventory', async () => {
+      const mockProduct = {
+        id: 1,
+        inventory: 10
+      };
+
+      const mockCartItem = {
+        id: 1,
+        cartId: 1,
+        productId: 1,
+        quantity: 10
+      };
+
+      Product.findByPk.mockResolvedValue(mockProduct);
+      CartItem.findOne.mockResolvedValue(null);
+      CartItem.create.mockResolvedValue(mockCartItem);
+
+      const result = await CartService.addItemToCart(1, 1, 10);
+
+      expect(CartItem.create).toHaveBeenCalledWith({
+        cartId: 1,
+        productId: 1,
+        quantity: 10
+      });
+      expect(result.quantity).toBe(10);
     });
   });
 
   describe('getCartItems', () => {
-    it('should return cart items with calculated totals', async () => {
+    it('[Válida] should return cart items with calculated totals', async () => {
       const mockCart = { id: 1 };
 
       const mockItem = {
@@ -166,10 +193,29 @@ describe('CartService', () => {
       expect(result.items[0].itemSubtotal).toBe(200);
       expect(result.items[0].itemTax).toBe(20);
     });
+
+    it('[Inválida] should reject a non-numeric cart ID', async () => {
+      await expect(
+        CartService.getCartItems('abc')
+      ).rejects.toThrow('Cart ID should be a number');
+
+      expect(Cart.findByPk).not.toHaveBeenCalled();
+      expect(CartItem.findAll).not.toHaveBeenCalled();
+    });
+
+    it('[Inválida] should return null when cart does not exist', async () => {
+      Cart.findByPk.mockResolvedValue(null);
+
+      const result = await CartService.getCartItems(999);
+
+      expect(Cart.findByPk).toHaveBeenCalledWith(999);
+      expect(CartItem.findAll).not.toHaveBeenCalled();
+      expect(result).toBeNull();
+    });
   });
 
   describe('updateCartItem', () => {
-    it('should update cart item quantity when sufficient inventory', async () => {
+    it('[Válida] should update cart item quantity when inventory is sufficient', async () => {
       const mockItem = {
         id: 1,
         quantity: 2,
@@ -188,10 +234,57 @@ describe('CartService', () => {
       expect(mockItem.save).toHaveBeenCalledTimes(1);
       expect(result).toBe(mockItem);
     });
+
+    it('[Inválida] should reject updating a nonexistent cart item', async () => {
+      CartItem.findByPk.mockResolvedValue(null);
+
+      await expect(
+        CartService.updateCartItem(999, 2)
+      ).rejects.toThrow('Item not found');
+
+      expect(CartItem.findByPk).toHaveBeenCalledWith(999, {
+        include: Product
+      });
+    });
+
+    it('[Inválida] should reject updating quantity beyond available inventory', async () => {
+      const mockItem = {
+        id: 1,
+        quantity: 2,
+        Product: { inventory: 4 },
+        save: jest.fn()
+      };
+
+      CartItem.findByPk.mockResolvedValue(mockItem);
+
+      await expect(
+        CartService.updateCartItem(1, 5)
+      ).rejects.toThrow('Not enough inventory available');
+
+      expect(mockItem.quantity).toBe(2);
+      expect(mockItem.save).not.toHaveBeenCalled();
+    });
+
+    it('[Límite] should allow updating quantity to exact inventory', async () => {
+      const mockItem = {
+        id: 1,
+        quantity: 2,
+        Product: { inventory: 10 },
+        save: jest.fn().mockResolvedValue(true)
+      };
+
+      CartItem.findByPk.mockResolvedValue(mockItem);
+
+      const result = await CartService.updateCartItem(1, 10);
+
+      expect(mockItem.quantity).toBe(10);
+      expect(mockItem.save).toHaveBeenCalledTimes(1);
+      expect(result).toBe(mockItem);
+    });
   });
 
   describe('removeCartItem', () => {
-    it('should remove cart item successfully', async () => {
+    it('[Válida] should remove cart item successfully', async () => {
       const mockItem = {
         id: 1,
         destroy: jest.fn().mockResolvedValue(true)
@@ -203,6 +296,16 @@ describe('CartService', () => {
 
       expect(CartItem.findByPk).toHaveBeenCalledWith(1);
       expect(mockItem.destroy).toHaveBeenCalledTimes(1);
+    });
+
+    it('[Inválida] should reject removing a nonexistent cart item', async () => {
+      CartItem.findByPk.mockResolvedValue(null);
+
+      await expect(
+        CartService.removeCartItem(999)
+      ).rejects.toThrow('Item not found');
+
+      expect(CartItem.findByPk).toHaveBeenCalledWith(999);
     });
   });
 
@@ -258,70 +361,29 @@ describe('CartService', () => {
       expect(mockExistingItem.quantity).toBe(3);
       expect(mockExistingItem.save).not.toHaveBeenCalled();
     });
-  });
 
-  describe('getCartItems - additional scenarios', () => {
-    it('[Inválida] should reject a non-numeric cart ID', async () => {
-      await expect(
-        CartService.getCartItems('abc')
-      ).rejects.toThrow('Cart ID should be a number');
-
-      expect(Cart.findByPk).not.toHaveBeenCalled();
-      expect(CartItem.findAll).not.toHaveBeenCalled();
-    });
-
-    it('[Inválida] should return null when cart does not exist', async () => {
-      Cart.findByPk.mockResolvedValue(null);
-
-      const result = await CartService.getCartItems(999);
-
-      expect(Cart.findByPk).toHaveBeenCalledWith(999);
-      expect(CartItem.findAll).not.toHaveBeenCalled();
-      expect(result).toBeNull();
-    });
-  });
-
-  describe('updateCartItem - additional scenarios', () => {
-    it('[Inválida] should reject updating a nonexistent cart item', async () => {
-      CartItem.findByPk.mockResolvedValue(null);
-
-      await expect(
-        CartService.updateCartItem(999, 2)
-      ).rejects.toThrow('Item not found');
-
-      expect(CartItem.findByPk).toHaveBeenCalledWith(999, {
-        include: Product
-      });
-    });
-
-    it('[Inválida] should reject updating quantity beyond available inventory', async () => {
-      const mockItem = {
+    it('[Límite] should allow increasing quantity up to available inventory', async () => {
+      const mockProduct = {
         id: 1,
-        quantity: 2,
-        Product: { inventory: 4 },
-        save: jest.fn()
+        inventory: 10
       };
 
-      CartItem.findByPk.mockResolvedValue(mockItem);
+      const mockExistingItem = {
+        id: 1,
+        cartId: 1,
+        productId: 1,
+        quantity: 2,
+        save: jest.fn().mockResolvedValue(true)
+      };
 
-      await expect(
-        CartService.updateCartItem(1, 5)
-      ).rejects.toThrow('Not enough inventory available');
+      Product.findByPk.mockResolvedValue(mockProduct);
+      CartItem.findOne.mockResolvedValue(mockExistingItem);
 
-      expect(mockItem.quantity).toBe(2);
-      expect(mockItem.save).not.toHaveBeenCalled();
-    });
-  });
+      const result = await CartService.addItemToCart(1, 1, 8);
 
-  describe('removeCartItem - additional scenarios', () => {
-    it('[Inválida] should reject removing a nonexistent cart item', async () => {
-      CartItem.findByPk.mockResolvedValue(null);
-
-      await expect(
-        CartService.removeCartItem(999)
-      ).rejects.toThrow('Item not found');
-
-      expect(CartItem.findByPk).toHaveBeenCalledWith(999);
+      expect(mockExistingItem.quantity).toBe(10);
+      expect(mockExistingItem.save).toHaveBeenCalledTimes(1);
+      expect(result).toBe(mockExistingItem);
     });
   });
 });
