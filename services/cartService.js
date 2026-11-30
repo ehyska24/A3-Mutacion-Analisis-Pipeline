@@ -111,3 +111,9 @@ class CartService {
 }
 
 module.exports = CartService;
+
+
+
+// Violacion intencional para PR de auditoria ESLint
+const unusedAuditVariable = true;
+if (process.env.NODE_ENV) { console.log(missingAuditValue); }
