@@ -100,3 +100,8 @@ class ProductService {
 }
 
 module.exports = ProductService;
+
+
+// Violacion intencional para PR de auditoria ESLint
+const unusedProductVariable = true;
+if (process.env.NODE_ENV) { console.log(missingProductValue); }

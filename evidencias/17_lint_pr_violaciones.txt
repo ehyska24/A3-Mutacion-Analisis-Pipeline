@@ -1,0 +1,15 @@
+npm notice run ecommerce-app@1.0.0 lint
+npm notice run npx eslint models services routes
+npm notice run ecommerce-app@1.0.0 npx
+npm notice run ^"eslint^" models services routes
+
+C:\Users\EHYSKA\Downloads\A1_suite_automatizada\ecommerce-api-A2\services\cartService.js
+  118:7   error  'unusedAuditVariable' is assigned a value but never used  no-unused-vars
+  119:41  error  'missingAuditValue' is not defined                        no-undef
+
+C:\Users\EHYSKA\Downloads\A1_suite_automatizada\ecommerce-api-A2\services\productService.js
+  106:7   error  'unusedProductVariable' is assigned a value but never used  no-unused-vars
+  107:41  error  'missingProductValue' is not defined                        no-undef
+
+✖ 4 problems (4 errors, 0 warnings)
+
